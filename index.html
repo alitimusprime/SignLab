@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fafbfc">
+  <title>SignLab · ASL recording studio</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="studio.js" type="module"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <a href="#studio" class="brand" aria-label="SignLab studio">
+        <span class="mark"><i data-icon="hand"></i></span>SignLab
+      </a>
+      <nav aria-label="Main">
+        <a href="#studio" id="studioTab" aria-current="page"><i data-icon="camera"></i>Studio</a>
+        <a href="#clips" id="clipsTab"><i data-icon="film"></i>My clips</a>
+      </nav>
+      <div class="tools">
+        <a href="README.md" download class="plain" aria-label="Download project guide" title="Download project guide"><i data-icon="code"></i><span>Project guide</span></a>
+        <button id="help" class="plain" aria-label="Open quick guide" title="Quick guide"><i data-icon="help"></i></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <h1 id="title">Recording studio</h1>
+        <p id="subtitle">Record or import a short ASL video to review your signing.</p>
+      </div>
+      <button id="importButton" class="outline"><i data-icon="upload"></i>Import video</button>
+      <input id="file" type="file" accept="video/*" hidden>
+    </div>
+    <p id="notice" role="status" hidden></p>
+    <section id="studio" aria-label="Studio">
+      <div class="workspace">
+        <div class="stage" id="stage">
+          <video id="preview" muted playsinline autoplay hidden></video>
+          <div class="overlay">
+            <div id="status" role="status">Camera off</div>
+            <button id="expand" class="ghost" aria-label="Expand preview" title="Expand preview"><i data-icon="expand"></i></button>
+          </div>
+          <div id="start">
+            <img src="hand.svg" alt="" width="278" height="216">
+            <button class="primary" id="enable"><i data-icon="camera"></i>Enable camera</button>
+          </div>
+          <div id="count" hidden aria-live="assertive"></div>
+          <div id="activeControls" hidden>
+            <div id="metrics"></div>
+            <button class="primary" id="record"><span class="recordDot"></span><span id="recordText">Record</span></button>
+            <button class="ghost" id="disable" aria-label="Turn camera off" title="Turn camera off"><i data-icon="cameraOff"></i></button>
+          </div>
+        </div>
+        <aside>
+          <h2><i data-icon="settings"></i>Capture settings</h2>
+          <fieldset id="settings">
+            <label for="device">Camera</label>
+            <div class="select"><select id="device"><option value="">Default camera</option></select><i data-icon="down"></i></div>
+            <label for="resolution">Resolution</label>
+            <div class="select"><select id="resolution">
+              <option value="480">480p · SD</option>
+              <option selected value="720">720p · HD</option>
+              <option value="1080">1080p · Full HD</option>
+            </select><i data-icon="down"></i></div>
+            <fieldset class="duration">
+              <legend>Clip length</legend>
+              <div class="choices">
+                <label><input type="radio" name="duration" value="5" checked><span>5 sec</span></label>
+                <label><input type="radio" name="duration" value="10"><span>10 sec</span></label>
+                <label><input type="radio" name="duration" value="15"><span>15 sec</span></label>
+              </div>
+            </fieldset>
+            <div class="switches">
+              <label class="toggle"><i data-icon="flip"></i>Mirror preview<input type="checkbox" id="mirror" role="switch" checked></label>
+              <label class="toggle"><i data-icon="timer"></i>3-second countdown<input type="checkbox" id="delay" role="switch" checked></label>
+            </div>
+          </fieldset>
+        </aside>
+      </div>
+      <div class="tips">
+        <h2>Recording tips</h2>
+        <div class="tipList">
+          <section><span><i data-icon="frame"></i></span><div><h3>Stay in frame</h3><p>Keep both hands and shoulders visible.</p></div></section>
+          <section><span><i data-icon="sun"></i></span><div><h3>Face the light</h3><p>Light your face and hands from the front.</p></div></section>
+          <section><span><i data-icon="layers"></i></span><div><h3>Keep it simple</h3><p>Choose a plain, uncluttered background.</p></div></section>
+        </div>
+      </div>
+    </section>
+    <section id="library" aria-label="My clips" hidden>
+      <div id="empty">
+        <i data-icon="film"></i>
+        <h2>No clips yet</h2><p>Record a clip in the studio or import a video.</p>
+        <a class="outline" href="#studio">Open studio</a>
+      </div>
+      <div id="clips"></div>
+    </section>
+    <footer><i data-icon="lock"></i>Videos stay in this browser on this device.</footer>
+  </main>
+  <dialog id="review" aria-labelledby="clipTitle">
+    <div class="dialogTitle"><h2 id="clipTitle">Review clip</h2><button class="plain close" aria-label="Close clip"><i data-icon="close"></i></button></div>
+    <video playsinline controls id="player"></video>
+    <p id="clipInfo"></p>
+    <div class="actions">
+      <button id="remove" class="plain"><i data-icon="trash"></i>Delete</button>
+      <a class="primary" id="save" download><i data-icon="download"></i>Download clip</a>
+    </div>
+  </dialog>
+  <dialog id="guide" aria-labelledby="guideTitle">
+    <div class="dialogTitle"><h2 id="guideTitle">Quick guide</h2><button class="plain close" aria-label="Close guide"><i data-icon="close"></i></button></div>
+    <h3>Capture a clip</h3>
+    <p>Allow camera access, pick your camera, then press Record. The preview shows the actual size and an estimate of frames displayed per second. Mirroring affects only the preview.</p>
+    <h3>Review and download</h3>
+    <p>Open My clips to play a recording or an imported video. Download clips you want to keep before clearing browser data or switching devices.</p>
+    <h3>How this fits into the AI project</h3>
+    <p>This stage collects short videos. The next step is to track hand positions in each frame. Those movements will become the input for a sign classifier.</p>
+    <a href="README.md" class="outline" download><i data-icon="code"></i>Download project guide</a>
+  </dialog>
+</body>
+</html>

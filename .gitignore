@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Environment variables
+.env
+.env.*
+
+# IDE
+.vscode/
+.idea/
+
+# Datasets
+data/
+dataset/
+datasets/
+recordings/
+
+# Video files
+*.mp4
+*.avi
+*.webm
+*.mov
+
+# Generated numerical data
+*.npy
+*.npz
+
+# Trained models
+*.pkl
+*.joblib
+
+# Temporary files
+*.log
+*.tmp
+*.zip
+
+# Operating system files
+.DS_Store
+Thumbs.db
