@@ -7,6 +7,7 @@
   <title>SignLab · ASL recording studio</title>
   <link rel="stylesheet" href="style.css">
   <script src="studio.js" type="module"></script>
+  <script src="tracking.js" type="module"></script>
 </head>
 <body>
   <header>
@@ -38,6 +39,7 @@
       <div class="workspace">
         <div class="stage" id="stage">
           <video id="preview" muted playsinline autoplay hidden></video>
+          <canvas id="handCanvas"></canvas>
           <div class="overlay">
             <div id="status" role="status">Camera off</div>
             <button id="expand" class="ghost" aria-label="Expand preview" title="Expand preview"><i data-icon="expand"></i></button>
@@ -73,6 +75,18 @@
               </div>
             </fieldset>
             <div class="switches">
+              <label class="toggle">
+                <i data-icon="hand"></i>
+                Hand tracking
+                <input
+                  type="checkbox"
+                  id="trackHands"
+                  role="switch"
+                >
+              </label>
+
+              <p id="handStatus" aria-live="polite"></p>
+              
               <label class="toggle"><i data-icon="flip"></i>Mirror preview<input type="checkbox" id="mirror" role="switch" checked></label>
               <label class="toggle"><i data-icon="timer"></i>3-second countdown<input type="checkbox" id="delay" role="switch" checked></label>
             </div>

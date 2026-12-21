@@ -171,3 +171,40 @@ dialog::backdrop { background:#061727aa; }
   .intro { gap:9px; }
   h1 { font-size:1.27rem; }
 }
+
+/* Hand tracking overlay */
+
+#handCanvas {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    pointer-events: none;
+}
+
+/* Match the mirrored webcam preview */
+
+#preview.mirror + #handCanvas {
+    transform: scaleX(-1);
+}
+
+/* Hide landmarks when camera is off */
+
+#preview[hidden] + #handCanvas {
+    display: none;
+}
+
+/* Detection information */
+
+#handStatus {
+    font-size: 14px;
+    font-weight: 600;
+    color: #087965;
+}
+
+#handStatus:empty {
+    display: none;
+}
